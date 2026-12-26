@@ -16,53 +16,115 @@ const search = document.getElementById('searchInput');
 const count = document.getElementById('resultCount');
 const requestDialog = document.getElementById('requestDialog');
 const requestForm = document.getElementById('requestForm');
-function render(){
+const requestsDialog = document.getElementById('requestsDialog');
+const requestsList = document.getElementById('requestsList');
+const STORAGE_KEY = 'khedmatiRequests';
+
+function readRequests() {
+  try {
+    const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    return Array.isArray(value) ? value : [];
+  } catch {
+    return [];
+  }
+}
+function saveRequests(requests) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(requests));
+}
+function render() {
   const term = search.value.trim().toLowerCase();
   const filtered = services.filter(s =>
     (selectedCategory === 'الكل' || s.category === selectedCategory) &&
     (s.name.toLowerCase().includes(term) || s.description.toLowerCase().includes(term) || s.category.toLowerCase().includes(term))
   );
   count.textContent = `${filtered.length} خدمات`;
-  grid.innerHTML = filtered.length ? filtered.map(s=>`
+  grid.innerHTML = filtered.length ? filtered.map(s => `
     <article class="service-card"><div class="service-icon">${s.icon}</div>
       <div><h3>${s.name}</h3><p>${s.description}</p><button data-index="${services.indexOf(s)}">اطلب الخدمة</button></div>
     </article>`).join('') : '<p class="muted">مفيش خدمات مطابقة للبحث دلوقتي.</p>';
 }
-document.getElementById('categories').addEventListener('click', e=>{
-  const btn=e.target.closest('[data-category]'); if(!btn)return;
-  selectedCategory=btn.dataset.category;
-  document.querySelectorAll('.category').forEach(b=>b.classList.toggle('active',b===btn));
-  render();
-});
-search.addEventListener('input',render);
-grid.addEventListener('click',e=>{
-  const btn=e.target.closest('[data-index]'); if(!btn)return;
-  selectedService=services[Number(btn.dataset.index)];
-  document.getElementById('dialogTitle').textContent=`اطلب ${selectedService.name}`;
-  document.getElementById('dialogDescription').textContent=selectedService.description;
-  requestDialog.showModal();
-});
-requestForm.addEventListener('submit',e=>{
-  e.preventDefault();
-  const data=Object.fromEntries(new FormData(requestForm).entries());
-  const requests=JSON.parse(localStorage.getItem('khedmatiRequests')||'[]');
-  requests.push({...data,service:selectedService?.name||'خدمة',createdAt:new Date().toISOString()});
-  localStorage.setItem('khedmatiRequests',JSON.stringify(requests));
-  requestDialog.close(); requestForm.reset();
-  document.getElementById('messageTitle').textContent='تم حفظ طلبك بنجاح';
-  document.getElementById('messageText').textContent='طلبك محفوظ على نفس الجهاز كنسخة تجريبية. إرسال الطلب لمقدم خدمة فعلي يحتاج ربط التطبيق بخادم.';
-  document.getElementById('messageDialog').showModal();
-});
-function showInfo(title,text){
-  document.getElementById('messageTitle').textContent=title;
-  document.getElementById('messageText').textContent=text;
+function showInfo(title, text) {
+  document.getElementById('messageTitle').textContent = title;
+  document.getElementById('messageText').textContent = text;
   document.getElementById('messageDialog').showModal();
 }
-document.getElementById('requestsBtn').addEventListener('click',()=>{
-  const requests=JSON.parse(localStorage.getItem('khedmatiRequests')||'[]');
-  showInfo('طلباتي',requests.length ? `عندك ${requests.length} طلب محفوظ على الجهاز.` : 'لسه معندكش طلبات محفوظة.');
+function renderRequests() {
+  const requests = readRequests();
+  requestsList.replaceChildren();
+  if (!requests.length) {
+    const empty = document.createElement('p');
+    empty.className = 'muted';
+    empty.textContent = 'لسه مفيش طلبات محفوظة على الجهاز.';
+    requestsList.append(empty);
+    return;
+  }
+  requests.forEach((request, index) => {
+    const card = document.createElement('article');
+    card.className = 'request-card';
+    const heading = document.createElement('h3');
+    heading.textContent = request.service || 'طلب خدمة';
+    const summary = document.createElement('p');
+    summary.textContent = `${request.name || ''} · ${request.area || ''}`;
+    const date = document.createElement('small');
+    date.textContent = request.createdAt ? new Date(request.createdAt).toLocaleString('ar-EG') : '';
+    const details = document.createElement('p');
+    details.className = 'request-details';
+    details.textContent = request.details || 'لا توجد تفاصيل إضافية.';
+    const phone = document.createElement('p');
+    phone.textContent = `رقم التواصل: ${request.phone || 'غير مسجل'}`;
+    const remove = document.createElement('button');
+    remove.className = 'delete-request';
+    remove.type = 'button';
+    remove.textContent = 'حذف الطلب';
+    remove.dataset.deleteIndex = String(index);
+    card.append(heading, summary, date, details, phone, remove);
+    requestsList.append(card);
+  });
+}
+
+document.getElementById('categories').addEventListener('click', e => {
+  const btn = e.target.closest('[data-category]');
+  if (!btn) return;
+  selectedCategory = btn.dataset.category;
+  document.querySelectorAll('.category').forEach(b => b.classList.toggle('active', b === btn));
+  render();
 });
-['accountBtn','profileBtn'].forEach(id=>document.getElementById(id).addEventListener('click',()=>showInfo('حسابي','قسم الحساب الشخصي هيتطور في المرحلة القادمة.')));
-document.getElementById('messageClose').addEventListener('click',()=>document.getElementById('messageDialog').close());
-document.getElementById('messageOk').addEventListener('click',()=>document.getElementById('messageDialog').close());
+search.addEventListener('input', render);
+grid.addEventListener('click', e => {
+  const btn = e.target.closest('[data-index]');
+  if (!btn) return;
+  selectedService = services[Number(btn.dataset.index)];
+  document.getElementById('dialogTitle').textContent = `اطلب ${selectedService.name}`;
+  document.getElementById('dialogDescription').textContent = selectedService.description;
+  requestDialog.showModal();
+});
+requestForm.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!requestForm.reportValidity()) return;
+  const data = Object.fromEntries(new FormData(requestForm).entries());
+  const requests = readRequests();
+  requests.push({...data, service:selectedService?.name || 'خدمة', createdAt:new Date().toISOString()});
+  saveRequests(requests);
+  requestDialog.close();
+  requestForm.reset();
+  showInfo('تم حفظ طلبك بنجاح', 'طلبك محفوظ على نفس الجهاز كنسخة تجريبية. إرسال الطلب لمقدم خدمة فعلي يحتاج ربط التطبيق بخادم.');
+});
+document.getElementById('requestsBtn').addEventListener('click', () => {
+  renderRequests();
+  requestsDialog.showModal();
+});
+requestsList.addEventListener('click', e => {
+  const btn = e.target.closest('[data-delete-index]');
+  if (!btn) return;
+  const index = Number(btn.dataset.deleteIndex);
+  const requests = readRequests();
+  if (!Number.isInteger(index) || index < 0 || index >= requests.length) return;
+  requests.splice(index, 1);
+  saveRequests(requests);
+  renderRequests();
+});
+document.getElementById('requestsClose').addEventListener('click', () => requestsDialog.close());
+['accountBtn','profileBtn'].forEach(id => document.getElementById(id).addEventListener('click', () => showInfo('حسابي', 'قسم الحساب الشخصي هيتطور في المرحلة القادمة.')));
+document.getElementById('messageClose').addEventListener('click', () => document.getElementById('messageDialog').close());
+document.getElementById('messageOk').addEventListener('click', () => document.getElementById('messageDialog').close());
 render();
