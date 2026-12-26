@@ -11,6 +11,9 @@ const services = [
 ];
 let selectedCategory = 'الكل';
 let selectedService = null;
+let reviewService = null;
+let selectedRating = 0;
+const REVIEWS_KEY = 'khedmatiReviews';
 const grid = document.getElementById('serviceGrid');
 const search = document.getElementById('searchInput');
 const count = document.getElementById('resultCount');
@@ -31,6 +34,26 @@ function readRequests() {
 function saveRequests(requests) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(requests));
 }
+function readReviews() {
+  try {
+    const value = JSON.parse(localStorage.getItem(REVIEWS_KEY) || '[]');
+    return Array.isArray(value) ? value.filter(r =>
+      r && typeof r.service === 'string' &&
+      Number.isInteger(r.rating) && r.rating >= 1 && r.rating <= 5
+    ) : [];
+  } catch {
+    return [];
+  }
+}
+function saveReviews(reviews) {
+  localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviews));
+}
+function reviewSummary(serviceName) {
+  const reviews = readReviews().filter(r => r.service === serviceName);
+  if (!reviews.length) return 'لا توجد تقييمات بعد';
+  const average = reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length;
+  return `★ ${average.toFixed(1)} · ${reviews.length} تقييمات تجريبية`;
+}
 function render() {
   const term = search.value.trim().toLowerCase();
   const filtered = services.filter(s =>
@@ -40,7 +63,7 @@ function render() {
   count.textContent = `${filtered.length} خدمات`;
   grid.innerHTML = filtered.length ? filtered.map(s => `
     <article class="service-card"><div class="service-icon">${s.icon}</div>
-      <div><h3>${s.name}</h3><p>${s.description}</p><button data-index="${services.indexOf(s)}">اطلب الخدمة</button></div>
+      <div><h3>${s.name}</h3><p>${s.description}</p><p class="service-rating">${reviewSummary(s.name)}</p><div class="service-actions"><button data-index="${services.indexOf(s)}">اطلب الخدمة</button><button class="review-btn" data-review-index="${services.indexOf(s)}">قيّم الخدمة</button></div></div>
     </article>`).join('') : '<p class="muted">مفيش خدمات مطابقة للبحث دلوقتي.</p>';
 }
 function showInfo(title, text) {
@@ -91,6 +114,18 @@ document.getElementById('categories').addEventListener('click', e => {
 });
 search.addEventListener('input', render);
 grid.addEventListener('click', e => {
+  const reviewBtn = e.target.closest('[data-review-index]');
+  if (reviewBtn) {
+    reviewService = services[Number(reviewBtn.dataset.reviewIndex)];
+    if (!reviewService) return;
+    selectedRating = 0;
+    document.getElementById('reviewServiceTitle').textContent = `قيّم ${reviewService.name}`;
+    document.getElementById('ratingHint').textContent = 'اختار عدد النجوم';
+    document.querySelectorAll('[data-rating]').forEach(star => star.classList.remove('chosen'));
+    document.getElementById('reviewForm').reset();
+    document.getElementById('reviewDialog').showModal();
+    return;
+  }
   const btn = e.target.closest('[data-index]');
   if (!btn) return;
   selectedService = services[Number(btn.dataset.index)];
@@ -108,6 +143,34 @@ requestForm.addEventListener('submit', e => {
   requestDialog.close();
   requestForm.reset();
   showInfo('تم حفظ طلبك بنجاح', 'طلبك محفوظ على نفس الجهاز كنسخة تجريبية. إرسال الطلب لمقدم خدمة فعلي يحتاج ربط التطبيق بخادم.');
+});
+document.querySelector('.rating-picker').addEventListener('click', e => {
+  const star = e.target.closest('[data-rating]');
+  if (!star) return;
+  selectedRating = Number(star.dataset.rating);
+  document.querySelectorAll('[data-rating]').forEach(button => {
+    button.classList.toggle('chosen', Number(button.dataset.rating) <= selectedRating);
+  });
+  document.getElementById('ratingHint').textContent = `${selectedRating} من 5 نجوم`;
+});
+document.getElementById('reviewForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!reviewService || selectedRating < 1 || selectedRating > 5) {
+    document.getElementById('ratingHint').textContent = 'من فضلك اختار تقييمًا من 1 إلى 5';
+    return;
+  }
+  const comment = new FormData(e.currentTarget).get('comment').trim();
+  const reviews = readReviews();
+  reviews.push({
+    service: reviewService.name,
+    rating: selectedRating,
+    comment,
+    createdAt: new Date().toISOString()
+  });
+  saveReviews(reviews);
+  document.getElementById('reviewDialog').close();
+  render();
+  showInfo('شكرًا على تقييمك', 'تم حفظ تقييمك على هذا الجهاز فقط. لن يظهر لمستخدمين آخرين إلا بعد ربط التطبيق بخادم وقاعدة بيانات.');
 });
 document.getElementById('requestsBtn').addEventListener('click', () => {
   renderRequests();
