@@ -39,3 +39,9 @@ dialog{border:0;border-radius:22px;padding:0;width:min(92vw,430px);box-shadow:0 
 #reviewForm label{display:block;font-size:12px;font-weight:700;margin-top:13px}
 #reviewForm textarea{display:block;width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;margin-top:5px;outline-color:var(--teal);resize:vertical}
 #reviewForm .eyebrow{color:var(--teal)}
+
+
+.review-comments{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.review-comments-title{display:block;font-size:11px;color:var(--teal-dark);margin-bottom:7px}
+.review-comment{display:flex;flex-direction:column;gap:3px;background:#f7faf9;border-radius:9px;padding:8px;margin:6px 0!important;color:var(--ink)!important;overflow-wrap:anywhere}
+.review-comment-stars{color:#d99a16;letter-spacing:2px;font-size:11px}
