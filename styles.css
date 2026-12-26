@@ -14,3 +14,14 @@ button,input,textarea{font:inherit}.topbar{height:68px;background:#fff;border-bo
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;height:72px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;gap:min(15vw,130px);z-index:5}.bottom-nav a,.bottom-nav button{border:0;background:none;text-decoration:none;color:var(--muted);font-size:11px;display:flex;align-items:center;justify-content:center;gap:3px;flex-direction:column;min-width:65px}.bottom-nav span{font-size:22px}.bottom-nav .selected{color:var(--teal);font-weight:800}
 dialog{border:0;border-radius:22px;padding:0;width:min(92vw,430px);box-shadow:0 20px 70px #102c2a40}dialog::backdrop{background:#102c2a80}#requestForm,.message-box{padding:25px;position:relative}#requestForm h2,.message-box h2{margin:0 0 5px;font-size:21px}#requestForm label{display:block;font-size:12px;font-weight:700;margin-top:13px}#requestForm input,#requestForm textarea{display:block;width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;margin-top:5px;outline-color:var(--teal);resize:vertical}#requestForm .eyebrow{color:var(--teal)}.close{position:absolute;left:17px;top:12px;border:0;background:var(--bg);border-radius:50%;width:30px;height:30px;font-size:22px;color:var(--muted);cursor:pointer}.full{width:100%;padding:12px;margin-top:17px;font-size:14px}.message-box{text-align:center;padding-top:38px}.success-icon{margin:auto auto 12px;width:52px;height:52px;border-radius:50%;background:var(--mint);color:var(--teal);font-size:30px;display:grid;place-items:center}.message-box p{font-size:13px;color:var(--muted);line-height:1.8}
 @media(max-width:650px){.container{padding:17px 14px}.welcome{padding:21px;min-height:180px}.welcome h1{font-size:24px}.welcome-art{width:88px;height:88px;font-size:53px}.categories{grid-template-columns:repeat(3,1fr)}.service-grid{grid-template-columns:1fr}.service-card{padding:14px}.steps{gap:8px}.steps strong{font-size:11px}.steps small{font-size:10px}}
+
+/* Saved request history */
+.requests-box{padding:25px;position:relative;max-height:80vh;overflow:auto}
+.requests-box h2{margin:0 0 5px;font-size:20px}
+.requests-list{display:grid;gap:12px;margin-top:16px}
+.request-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.request-card h3{margin:0 0 5px;font-size:15px}
+.request-card p{margin:5px 0;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.request-card small{font-size:10px;color:var(--muted)}
+.request-card .request-details{color:var(--ink);line-height:1.7}
+.delete-request{border:1px solid #f0caca;background:#fff5f5;color:#a12d2d;border-radius:9px;padding:7px 12px;font:inherit;font-size:11px;margin-top:8px;cursor:pointer}
