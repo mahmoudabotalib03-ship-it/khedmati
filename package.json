@@ -1,0 +1,12 @@
+{
+  "name": "khedmati",
+  "version": "0.1.0",
+  "private": true,
+  "description": "واجهة تجريبية عربية لاكتشاف الخدمات اليومية",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
