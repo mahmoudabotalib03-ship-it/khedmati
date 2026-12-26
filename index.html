@@ -56,6 +56,25 @@
       <div id="requestsList" class="requests-list" aria-live="polite"></div>
     </div>
   </dialog>
+  <dialog id="reviewDialog">
+    <form method="dialog" id="reviewForm">
+      <button class="close" aria-label="إغلاق" value="cancel">×</button>
+      <p class="eyebrow">شاركنا رأيك</p>
+      <h2 id="reviewServiceTitle">قيّم الخدمة</h2>
+      <p class="muted">تقييمك تجريبي ومحفوظ على هذا الجهاز فقط.</p>
+      <label>التقييم</label>
+      <div class="rating-picker" role="group" aria-label="اختار عدد النجوم">
+        <button type="button" data-rating="1" aria-label="نجمة واحدة">★</button>
+        <button type="button" data-rating="2" aria-label="نجمتان">★</button>
+        <button type="button" data-rating="3" aria-label="ثلاث نجوم">★</button>
+        <button type="button" data-rating="4" aria-label="أربع نجوم">★</button>
+        <button type="button" data-rating="5" aria-label="خمس نجوم">★</button>
+      </div>
+      <p id="ratingHint" class="rating-hint">اختار عدد النجوم</p>
+      <label>تعليقك (اختياري)<textarea name="comment" rows="3" maxlength="300" placeholder="اكتب رأيك في الخدمة..."></textarea></label>
+      <button class="primary full" type="submit">حفظ التقييم</button>
+    </form>
+  </dialog>
   <dialog id="messageDialog"><div class="message-box"><button class="close" id="messageClose" aria-label="إغلاق">×</button>
     <div class="success-icon">✓</div><h2 id="messageTitle">تم استلام طلبك</h2>
     <p id="messageText">دي نسخة تجريبية؛ الطلب محفوظ على جهازك فقط، ولسه مفيش إرسال لسيرفر.</p>
