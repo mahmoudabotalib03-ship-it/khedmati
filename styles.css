@@ -25,3 +25,17 @@ dialog{border:0;border-radius:22px;padding:0;width:min(92vw,430px);box-shadow:0 
 .request-card small{font-size:10px;color:var(--muted)}
 .request-card .request-details{color:var(--ink);line-height:1.7}
 .delete-request{border:1px solid #f0caca;background:#fff5f5;color:#a12d2d;border-radius:9px;padding:7px 12px;font:inherit;font-size:11px;margin-top:8px;cursor:pointer}
+
+/* Service ratings and reviews */
+.service-rating{font-size:11px!important;color:#a16207!important;margin:0 0 9px!important}
+.service-actions{display:flex;gap:7px;flex-wrap:wrap}
+.service-actions .review-btn{background:#fff;color:var(--teal);border:1px solid #b8d9d3}
+.rating-picker{display:flex;gap:9px;margin-top:8px;direction:ltr;justify-content:flex-start}
+.rating-picker button{border:0;background:#eef2f1;color:#aab5b2;border-radius:10px;width:42px;height:42px;font-size:25px;cursor:pointer}
+.rating-picker button.chosen{background:#fff3d6;color:#d99a16}
+.rating-hint{font-size:12px;color:var(--muted);margin:6px 0}
+#reviewForm{padding:25px;position:relative}
+#reviewForm h2{margin:0 0 5px;font-size:21px}
+#reviewForm label{display:block;font-size:12px;font-weight:700;margin-top:13px}
+#reviewForm textarea{display:block;width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;margin-top:5px;outline-color:var(--teal);resize:vertical}
+#reviewForm .eyebrow{color:var(--teal)}
