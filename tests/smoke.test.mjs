@@ -55,3 +55,14 @@ test('تقييم الخدمات يسمح بالنجوم والتعليقات و�
   assert.match(js, /saveReviews\(reviews\)/);
   assert.match(css, /\.rating-picker/);
 });
+
+
+test('عرض تعليقات التقييمات على بطاقات الخدمات كنص آمن', async () => {
+  const js = await read('../app.js');
+  const css = await read('../styles.css');
+  assert.match(js, /data-reviews-for/);
+  assert.match(js, /review-comments-title/);
+  assert.match(js, /comment\.textContent = review\.comment/);
+  assert.match(js, /slice\(0, 3\)/);
+  assert.match(css, /\.review-comments/);
+});
