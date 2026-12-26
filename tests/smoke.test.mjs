@@ -40,3 +40,18 @@ test('المستودع يوضح الترخيص وطريقة المساهمة', a
   assert.match(readme, /MIT License/);
   assert.match(license, /Permission is hereby granted/);
 });
+
+
+test('تقييم الخدمات يسمح بالنجوم والتعليقات ويحفظها محليًا', async () => {
+  const html = await read('../index.html');
+  const js = await read('../app.js');
+  const css = await read('../styles.css');
+  assert.match(html, /id="reviewDialog"/);
+  assert.match(html, /data-rating="5"/);
+  assert.match(js, /const REVIEWS_KEY = 'khedmatiReviews'/);
+  assert.match(js, /function readReviews\(/);
+  assert.match(js, /function reviewSummary\(/);
+  assert.match(js, /selectedRating < 1/);
+  assert.match(js, /saveReviews\(reviews\)/);
+  assert.match(css, /\.rating-picker/);
+});
