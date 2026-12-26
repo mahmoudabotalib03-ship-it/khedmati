@@ -4,11 +4,13 @@ import { readFile } from 'node:fs/promises';
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 
-test('صفحة البداية تربط ملفات التطبيق الأساسية', async () => {
+test('صفحة البداية تربط ملفات التطبيق الأساسية وسجل الطلبات', async () => {
   const html = await read('../index.html');
   assert.match(html, /id="serviceGrid"/);
   assert.match(html, /id="searchInput"/);
   assert.match(html, /id="requestForm"/);
+  assert.match(html, /id="requestsDialog"/);
+  assert.match(html, /id="requestsList"/);
   assert.match(html, /href="styles\.css"/);
   assert.match(html, /src="app\.js"/);
 });
@@ -22,11 +24,13 @@ test('ملف JavaScript يحتوي على الخدمات والأقسام الأ
   assert.match(js, /addEventListener\('submit'/);
 });
 
-test('طلبات النسخة التجريبية تحفظ محليًا مع توضيح حدودها', async () => {
+test('إنشاء الطلبات وعرضها وحذفها محليًا', async () => {
   const js = await read('../app.js');
-  const html = await read('../index.html');
-  assert.match(js, /localStorage\.setItem\('khedmatiRequests'/);
-  assert.match(html, /طلبك محفوظ على جهازك فقط/);
+  assert.match(js, /const STORAGE_KEY = 'khedmatiRequests'/);
+  assert.match(js, /localStorage\.setItem\(STORAGE_KEY/);
+  assert.match(js, /function renderRequests\(/);
+  assert.match(js, /requests\.splice\(index, 1\)/);
+  assert.match(js, /data-delete-index/);
 });
 
 test('المستودع يوضح الترخيص وطريقة المساهمة', async () => {
