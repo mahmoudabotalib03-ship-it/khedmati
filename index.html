@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="خدمتي - اطلب خدماتك اليومية بسهولة">
+  <title>خدمتي | خدماتك اليومية</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="خدمتي الرئيسية"><span class="brand-mark">خ</span><span>خدمتي</span></a>
+    <button class="icon-btn" id="profileBtn" aria-label="الملف الشخصي">👤</button>
+  </header>
+  <main class="container">
+    <section class="welcome">
+      <div><p class="eyebrow">أهلاً بيك في خدمتي</p><h1>كل خدمات بيتك<br><span>في مكان واحد</span></h1><p class="sub">اختار الخدمة المناسبة واطلبها بسهولة.</p></div>
+      <div class="welcome-art" aria-hidden="true">🛠️</div>
+    </section>
+    <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="بتدور على خدمة إيه؟"></label>
+    <div class="section-heading"><div><h2>الأقسام</h2><p>اختار من خدماتنا</p></div><span class="muted">كل الخدمات</span></div>
+    <section class="categories" id="categories">
+      <button class="category active" data-category="الكل"><span>✨</span>الكل</button>
+      <button class="category" data-category="سباكة"><span>🚿</span>سباكة</button>
+      <button class="category" data-category="كهرباء"><span>💡</span>كهرباء</button>
+      <button class="category" data-category="نظافة"><span>🧹</span>نظافة</button>
+      <button class="category" data-category="صيانة"><span>🔧</span>صيانة</button>
+      <button class="category" data-category="نقل وتوصيل"><span>🚚</span>نقل وتوصيل</button>
+    </section>
+    <div class="section-heading services-heading"><div><h2>خدمات متاحة</h2><p id="resultCount">اختار الخدمة اللي محتاجها</p></div></div>
+    <section class="service-grid" id="serviceGrid" aria-live="polite"></section>
+    <section class="how"><h2>اطلب خدمتك في 3 خطوات</h2><div class="steps">
+      <div><b>1</b><strong>اختار الخدمة</strong><small>حدد اللي محتاجه</small></div>
+      <div><b>2</b><strong>ابعت طلبك</strong><small>اكتب تفاصيل بسيطة</small></div>
+      <div><b>3</b><strong>اتواصل واتفق</strong><small>حدد المعاد المناسب</small></div>
+    </div></section>
+  </main>
+  <nav class="bottom-nav"><a class="selected" href="#"><span>⌂</span>الرئيسية</a><button id="requestsBtn"><span>▤</span>طلباتي</button><button id="accountBtn"><span>☺</span>حسابي</button></nav>
+  <dialog id="requestDialog">
+    <form method="dialog" id="requestForm"><button class="close" aria-label="إغلاق" value="cancel">×</button>
+      <p class="eyebrow">طلب خدمة جديدة</p><h2 id="dialogTitle">اطلب الخدمة</h2><p class="muted" id="dialogDescription"></p>
+      <label>اسمك<input name="name" required placeholder="اكتب اسمك"></label>
+      <label>رقم الموبايل<input name="phone" required inputmode="tel" placeholder="01xxxxxxxxx"></label>
+      <label>المنطقة<input name="area" required placeholder="مثال: سموحة - الإسكندرية"></label>
+      <label>تفاصيل الطلب<textarea name="details" rows="3" placeholder="اشرح محتاج إيه..."></textarea></label>
+      <button class="primary full" type="submit">تأكيد الطلب</button>
+    </form>
+  </dialog>
+  <dialog id="messageDialog"><div class="message-box"><button class="close" id="messageClose" aria-label="إغلاق">×</button>
+    <div class="success-icon">✓</div><h2 id="messageTitle">تم استلام طلبك</h2>
+    <p id="messageText">دي نسخة تجريبية؛ الطلب محفوظ على جهازك فقط، ولسه مفيش إرسال لسيرفر.</p>
+    <button class="primary full" id="messageOk">تمام</button>
+  </div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
