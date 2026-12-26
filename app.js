@@ -63,8 +63,29 @@ function render() {
   count.textContent = `${filtered.length} خدمات`;
   grid.innerHTML = filtered.length ? filtered.map(s => `
     <article class="service-card"><div class="service-icon">${s.icon}</div>
-      <div><h3>${s.name}</h3><p>${s.description}</p><p class="service-rating">${reviewSummary(s.name)}</p><div class="service-actions"><button data-index="${services.indexOf(s)}">اطلب الخدمة</button><button class="review-btn" data-review-index="${services.indexOf(s)}">قيّم الخدمة</button></div></div>
+      <div><h3>${s.name}</h3><p>${s.description}</p><p class="service-rating">${reviewSummary(s.name)}</p><div class="service-actions"><button data-index="${services.indexOf(s)}">اطلب الخدمة</button><button class="review-btn" data-review-index="${services.indexOf(s)}">قيّم الخدمة</button></div><div class="review-comments" data-reviews-for="${services.indexOf(s)}"></div></div>
     </article>`).join('') : '<p class="muted">مفيش خدمات مطابقة للبحث دلوقتي.</p>';
+  filtered.forEach(service => {
+    const target = grid.querySelector(`[data-reviews-for="${services.indexOf(service)}"]`);
+    const reviews = readReviews().filter(review => review.service === service.name && review.comment)
+      .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)).slice(0, 3);
+    if (!target || !reviews.length) return;
+    const heading = document.createElement('strong');
+    heading.className = 'review-comments-title';
+    heading.textContent = 'آراء العملاء التجريبية';
+    target.append(heading);
+    reviews.forEach(review => {
+      const item = document.createElement('p');
+      item.className = 'review-comment';
+      const stars = document.createElement('span');
+      stars.className = 'review-comment-stars';
+      stars.textContent = '★'.repeat(review.rating);
+      const comment = document.createElement('span');
+      comment.textContent = review.comment;
+      item.append(stars, comment);
+      target.append(item);
+    });
+  });
 }
 function showInfo(title, text) {
   document.getElementById('messageTitle').textContent = title;
